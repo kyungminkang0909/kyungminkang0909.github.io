@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="강경민의 Conference Finder 포트폴리오. 연구 주제 검색, 학회 정보 검증, 추천 품질 평가.">
+<meta name="theme-color" content="#eef1fa">
+<title>Conference Finder | 강경민의 포트폴리오</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #eef1fa;
+  --ink: #162044;
+  --muted: #4d5979;
+  --blue: #2e469c;
+  --line: #ccd4ed;
+  --night: #171d37;
+  --lime: #e8f89d;
+  --display: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--display); }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+a { color: var(--blue); font-weight: 700; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 3px solid #4c60bd; outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+.wrap { width: min(100% - 3rem, 1152px); margin-inline: auto; }
+.skip { position: absolute; top: -6rem; z-index: 5; background: white; padding: .6rem 1rem; }
+.skip:focus { top: .6rem; }
+header .wrap, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1.5rem; min-height: 68px; }
+header .wrap { border-bottom: 1px solid var(--line); }
+footer .wrap { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.identity { color: var(--ink); text-decoration: none; font-size: 1.15rem; white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 1.8rem); }
+nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+.intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 1rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2.6rem, 5vw, 4.6rem) clamp(1.5rem, 3vw, 2.4rem); }
+h1 { font-size: clamp(2.5rem, 7.4vw, 5.75rem); line-height: 1; letter-spacing: -.073em; font-weight: 850; }
+.intro p, .story p, .evidence p { color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.intro .role { font-weight: 750; color: var(--blue); margin-top: .55rem; }
+.workbench { --light-muted: #c1cbe7; --dark-line: #465276; color: #f2f5ff; background: var(--night); border-radius: 20px; padding: clamp(1rem, 2.7vw, 1.8rem); }
+.workbench :focus-visible { outline-color: var(--lime); }
+.bench-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .2rem 1.25rem; margin-bottom: 1rem; }
+.bench-head h2, .evidence h2 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.055em; line-height: 1.25; }
+.bench-head p, .samples, .results-title p { color: var(--light-muted); font-size: .875rem; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7rem, .29fr) minmax(8.5rem, .32fr) auto; align-items: end; gap: .55rem; }
+.controls label { display: grid; gap: .25rem; font-size: .875rem; font-weight: 700; }
+.controls :is(input, select, button) { min-height: 44px; min-width: 0; border-radius: 7px; padding: .48rem .7rem; }
+.controls :is(input, select) { color: #f2f5ff; background: #242e4e; border: 1px solid #697595; }
+.controls label:has(select) { position: relative; }
+.controls label:has(select)::after { content: ""; position: absolute; right: .85rem; bottom: 1.18rem; width: .42rem; height: .42rem; border-right: 2px solid #e0e7fa; border-bottom: 2px solid #e0e7fa; transform: rotate(45deg); pointer-events: none; }
+.controls select { appearance: none; padding-right: 1.8rem; }
+.controls button { background: var(--lime); color: var(--ink); border: 1px solid var(--lime); font-weight: 800; }
+.controls button:hover { background: #f3fbbd; }
+.samples { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .48rem; margin: .65rem 0 .95rem; }
+.samples button { border: 1px solid var(--dark-line); border-radius: 6px; color: #e3e9fb; background: transparent; padding: .35rem .58rem; }
+.samples button:hover { background: #2a3556; }
+.demo-grid { display: grid; grid-template-columns: .83fr 1.17fr; gap: .8rem; align-items: start; }
+.results, .detail { min-width: 0; border: 1px solid var(--dark-line); border-radius: 10px; background: #1d2543; }
+.results-title { padding: .73rem .88rem; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.results-title h3 { font-size: .98rem; }
+.result-list { list-style: none; margin: 0; padding: 0; }
+.result-list li { border-top: 1px solid var(--dark-line); }
+.result { display: grid; text-align: left; gap: .1rem; width: 100%; color: #f2f5ff; background: transparent; border: 0; border-left: 3px solid transparent; padding: .65rem .85rem .65rem calc(.85rem - 3px); }
+.result-list li:last-child .result { border-bottom-left-radius: 9px; border-bottom-right-radius: 9px; }
+.result:focus-visible { outline-offset: -4px; }
+.result:hover, .result[aria-pressed="true"] { background: #293453; }
+.result[aria-pressed="true"] { border-left-color: var(--lime); }
+.result strong { overflow-wrap: anywhere; }
+.result span { color: var(--light-muted); font-size: .875rem; }
+.detail { padding: .85rem clamp(.9rem, 2vw, 1.35rem) 1rem; }
+.detail h3 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); letter-spacing: -.03em; line-height: 1.2; }
+.detail .scope { margin-top: .3rem; color: var(--light-muted); word-break: keep-all; }
+.detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1rem; margin-top: .75rem; padding-block: .65rem; border-block: 1px solid var(--dark-line); }
+.detail dt { font-size: .875rem; color: var(--light-muted); }
+.detail dd { font-weight: 700; overflow-wrap: anywhere; }
+.detail .status { color: var(--lime); }
+.detail details { margin-top: .62rem; }
+.detail summary { color: #e6ecff; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.detail details p, .no-results, noscript p { color: var(--light-muted); font-size: .9rem; }
+.detail details p { padding-top: .45rem; word-break: keep-all; }
+.no-results, noscript p { padding: .1rem .88rem .8rem; }
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding-block: 1.65rem 2.2rem; }
+.story section { border-top: 1px solid var(--line); padding-top: .75rem; }
+.story h2 { font-size: 1.2rem; letter-spacing: -.04em; margin-bottom: .25rem; }
+.evidence { padding-block: clamp(1.7rem, 4vw, 3rem); background: #e4e9fb; }
+.evidence-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-top: 1.1rem; }
+.evidence article { border-top: 1px solid #aab9e2; padding-top: .7rem; }
+.evidence article strong { display: block; color: var(--blue); font-size: clamp(1.5rem, 3vw, 2.3rem); letter-spacing: -.055em; line-height: 1.25; }
+.evidence h3 { font-size: 1rem; margin-top: .3rem; }
+.evidence p { margin-top: .25rem; }
+.evidence .source { margin-top: 1.1rem; }
+section[id] { scroll-margin-top: .75rem; }
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr; }
+  .intro p { max-width: 53ch; }
+}
+@media (max-width: 660px) {
+  .wrap { width: calc(100% - 2rem); }
+  .intro { padding-top: 2.2rem; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .controls label:first-child, .controls button { grid-column: 1 / -1; }
+  .demo-grid, .story, .evidence-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 이동</a>
+<header>
+  <div class="wrap">
+    <a class="identity" href="./index.html#projects" aria-label="강경민 포트폴리오 홈">강경민</a>
+    <nav aria-label="주 메뉴">
+      <a href="#demo">검색 데모</a>
+      <a href="#outcomes">검증 결과</a>
+      <a href="https://github.com/kyungminkang0909/Conference_Finder">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Conference Finder</h1>
+      <div>
+        <p>연구 제목이나 초록으로 관련 국제 학회를 찾고, 해당 회차의 공식 출처에서 투고 일정을 확인하는 서비스입니다.</p>
+        <p class="role">제품 기획 · 백엔드 · AI 추천 개발</p>
+      </div>
+    </section>
+
+    <section class="workbench" id="demo" aria-labelledby="demo-title">
+      <div class="bench-head">
+        <h2 id="demo-title">학회 검색 데모</h2>
+        <p>가상 학회 6개를 검색하는 키워드 기반 예시</p>
+      </div>
+      <noscript><p>검색 데모를 사용하려면 JavaScript가 필요합니다.</p></noscript>
+      <div id="interactive" hidden>
+        <form class="controls" id="search">
+          <label>연구 주제 또는 학회명<input id="query" type="search" value="뇌 오가노이드 전기생리" maxlength="2000"></label>
+          <label>개최 국가
+            <select id="country">
+              <option value="">전체 국가</option>
+              <option>대한민국</option>
+              <option>일본</option>
+              <option>미국</option>
+              <option>독일</option>
+            </select>
+          </label>
+          <label>마감 정보
+            <select id="deadline">
+              <option value="">전체 상태</option>
+              <option value="confirmed">확정</option>
+              <option value="pending">검토 중</option>
+            </select>
+          </label>
+          <button type="submit">검색</button>
+        </form>
+        <div class="samples" id="samples">
+          <span>예시 질의</span>
+          <button type="button" data-query="뇌 오가노이드 전기생리">뇌 오가노이드</button>
+          <button type="button" data-query="패혈증 조기 예측">패혈증 예측</button>
+          <button type="button" data-query="공간전사체 단일세포">공간전사체</button>
+          <button type="button" data-query="BNF">학회 약칭 BNF</button>
+        </div>
+        <div class="demo-grid">
+          <div class="results">
+            <div class="results-title">
+              <h3>검색 결과</h3><p id="count" role="status"></p>
+            </div>
+            <ul class="result-list" id="results" aria-label="학회 목록"></ul>
+            <p class="no-results" id="empty" hidden>조건에 맞는 학회가 없습니다. 검색어를 바꾸거나 필터를 풀어보세요.</p>
+          </div>
+          <article class="detail" id="detail" aria-labelledby="event-title">
+            <h3 id="event-title" aria-live="polite"></h3>
+            <p class="scope" id="scope"></p>
+            <dl>
+              <div><dt>개최지</dt><dd id="city"></dd></div>
+              <div><dt>개최일</dt><dd id="dates"></dd></div>
+              <div><dt>초록 제출 마감</dt><dd id="due"></dd></div>
+              <div><dt>마감 상태</dt><dd class="status" id="status"></dd></div>
+            </dl>
+            <details id="reference">
+              <summary>마감 근거 예시</summary>
+              <p id="source-text"></p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="story">
+      <section aria-labelledby="implementation"><h2 id="implementation">주요 기능 및 수행 내용</h2>
+        <p>Next.js와 FastAPI로 학회 탐색, 회차별 상세 일정, 관심 목록을 구현했습니다. 실제 서비스의 주제 검색은 로컬 임베딩과 PostgreSQL/pgvector를 사용합니다. 정확한 학회명과 약칭은 별도 경로로 찾습니다.</p>
+      </section>
+      <section aria-labelledby="resolution"><h2 id="resolution">문제해결 과정</h2>
+        <p>공식 페이지에도 이전 회차와 잠정 마감이 섞여 있었습니다. 행사의 회차를 확인하고 여러 수집 결과를 대조했습니다. 잠정 날짜는 후보와 원문 근거를 관리자 화면에 남겨 검토할 수 있게 했습니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="evidence" id="outcomes" aria-labelledby="outcomes-title">
+    <div class="wrap">
+      <h2 id="outcomes-title">결과 및 성과</h2>
+      <div class="evidence-grid">
+        <article><strong>76개</strong><h3>프런트엔드 테스트 통과</h3>
+          <p>2026년 10월, 합성 학회 106건으로 브라우저·API·DB·로컬 임베딩을 연결해 학회명·약칭 검색, 필터, 모델 장애 후 재검색을 확인했습니다.</p></article>
+        <article><strong>96건</strong><h3>수집 기록 재생 검증</h3>
+          <p>2026년 11월, 기존 수집 기록에서 핵심 필드 비교 결과가 Python과 Rust에서 일치함을 확인했습니다.</p></article>
+        <article><strong>16.67% / 13.89%</strong><h3>Recall@5 · 기본 경로 / 전체 후보 확대</h3>
+          <p>고정 질의 18개의 잠정 정답으로 측정했습니다. 후보를 늘린 실험의 재현율이 낮아 기본 검색 경로는 유지했습니다.</p></article>
+      </div>
+      <p class="source"><a href="https://app.notion.com/p/432b59c6161d80a4b927cf1d70c1689a">Notion 프로젝트 상세</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>강경민</span><a href="#top">맨 위로</a></div></footer>
+<script>
+"use strict";
+
+const events = [
+  {
+    name: "Bioelectronic NeuroModels Forum", alias: "BNF", country: "대한민국", city: "서울",
+    tags: ["뇌 오가노이드", "전기생리", "MEA", "brain organoid", "electrophysiology"],
+    scope: "뇌 오가노이드에서 측정한 전기생리 신호와 다중전극배열(MEA) 기반 기능 평가를 다룹니다.",
+    dates: "2027.06.17–19", due: "2027.03.22", status: "confirmed",
+    source: "가상 CFP의 2027년 회차에 초록 마감일이 3월 22일로 명시된 사례입니다."
+  },
+  {
+    name: "Neural Signal Interfaces Workshop", alias: "NSIW", country: "일본", city: "오사카",
+    tags: ["뇌 오가노이드", "전기생리", "neurophysiology", "electrophysiology", "neural signal"],
+    scope: "신경 모델의 기능 검증, 세포와 전극의 인터페이스, 자발 전기활동 분석을 다룹니다.",
+    dates: "2027.07.08–09", due: "", status: "pending",
+    source: "가상 공고에는 행사 일정만 확정되어 있습니다. 4월 초라는 잠정 문구가 있어 초록 마감일을 비워 둔 사례입니다."
+  },
+  {
+    name: "3D Neural Tissue Methods Symposium", alias: "NTMS", country: "독일", city: "베를린",
+    tags: ["뇌 오가노이드", "형광 이미징", "3D 배양", "brain organoid", "calcium imaging"],
+    scope: "3D 신경 조직 모델과 형광 이미징을 활용한 기능 분석을 다룹니다.",
+    dates: "2027.08.23–25", due: "2027.05.14", status: "confirmed",
+    source: "가상 CFP의 2027년 회차에 초록 마감일이 5월 14일로 명시된 사례입니다."
+  },
+  {
+    name: "Acute Care Data Science Forum", alias: "ACDSF", country: "미국", city: "보스턴",
+    tags: ["패혈증", "조기 예측", "ICU", "sepsis", "early prediction", "EHR"],
+    scope: "중환자실의 전자의무기록과 시계열 데이터를 활용한 패혈증 위험 예측을 다룹니다.",
+    dates: "2027.09.09–11", due: "2027.06.10", status: "confirmed",
+    source: "가상 CFP의 2027년 회차에 초록 마감일이 6월 10일로 명시된 사례입니다."
+  },
+  {
+    name: "Spatial Cell Atlas Forum", alias: "SCAF", country: "대한민국", city: "대전",
+    tags: ["공간전사체", "단일세포", "spatial transcriptomics", "single cell", "omics"],
+    scope: "공간전사체와 단일세포 데이터를 결합해 세포 유형을 조직의 위치와 연결하는 연구를 다룹니다.",
+    dates: "2027.10.21–22", due: "", status: "pending",
+    source: "가상 자료에서 이전 회차의 CFP만 확인되어 2027년 회차의 초록 마감일을 보류한 사례입니다."
+  },
+  {
+    name: "Tissue Ecosystems Methods Workshop", alias: "TEMW", country: "일본", city: "교토",
+    tags: ["공간전사체", "조직 이미징", "spatial transcriptomics", "tissue imaging"],
+    scope: "공간전사체와 조직 영상에서 분자 신호를 비교하고 해석하는 분석법을 다룹니다.",
+    dates: "2027.11.04–05", due: "2027.08.19", status: "confirmed",
+    source: "가상 CFP의 2027년 회차에 초록 마감일이 8월 19일로 명시된 사례입니다."
+  }
+];
+
+const search = document.querySelector("#search");
+const query = document.querySelector("#query");
+const country = document.querySelector("#country");
+const deadline = document.querySelector("#deadline");
+const results = document.querySelector("#results");
+const count = document.querySelector("#count");
+const detail = document.querySelector("#detail");
+const reference = document.querySelector("#reference");
+const empty = document.querySelector("#empty");
+let matches = [];
+let activeButton;
+
+function score(event, phrase) {
+  if (!phrase) return 1;
+  if ([event.name, event.alias].some(value => value.toLowerCase() === phrase)) return 100;
+  const searchable = [event.name, event.alias, ...event.tags].join(" ").toLowerCase();
+  return phrase.split(/\s+/).filter(term => searchable.includes(term)).length;
+}
+
+function showEvent(index, button) {
+  if (activeButton) activeButton.setAttribute("aria-pressed", "false");
+  activeButton = button;
+  button.setAttribute("aria-pressed", "true");
+  const event = matches[index].event;
+  const fields = {
+    "event-title": event.name,
+    scope: event.scope,
+    city: event.city + ", " + event.country,
+    dates: event.dates,
+    due: event.due || "확정 공지 대기",
+    status: event.status === "confirmed" ? "확정" : "검토 중",
+    "source-text": event.source
+  };
+  for (const [id, value] of Object.entries(fields)) {
+    document.getElementById(id).textContent = value;
+  }
+  reference.open = false;
+}
+
+function renderResults() {
+  const phrase = query.value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+  matches = events
+    .filter(event => (!country.value || event.country === country.value) &&
+      (!deadline.value || event.status === deadline.value))
+    .map(event => ({ event, score: score(event, phrase) }))
+    .filter(match => match.score > 0)
+    .sort((left, right) => right.score - left.score || left.event.dates.localeCompare(right.event.dates));
+
+  const items = matches.map(({event}, index) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const name = document.createElement("strong");
+    const meta = document.createElement("span");
+    button.className = "result";
+    button.type = "button";
+    button.dataset.index = index;
+    button.setAttribute("aria-pressed", "false");
+    name.textContent = event.name;
+    meta.textContent = [event.alias, event.city, event.due ? "마감 " + event.due : "마감 검토 중"].join(" · ");
+    button.append(name, meta);
+    item.append(button);
+    return item;
+  });
+
+  results.replaceChildren(...items);
+  activeButton = undefined;
+  count.textContent = matches.length + "건";
+  detail.hidden = matches.length === 0;
+  empty.hidden = matches.length > 0;
+  if (items.length) showEvent(0, items[0].firstElementChild);
+}
+
+search.addEventListener("submit", event => {
+  event.preventDefault();
+  renderResults();
+});
+country.addEventListener("change", renderResults);
+deadline.addEventListener("change", renderResults);
+results.addEventListener("click", event => {
+  const button = event.target.closest(".result");
+  if (button) showEvent(Number(button.dataset.index), button);
+});
+document.querySelector("#samples").addEventListener("click", event => {
+  const button = event.target.closest("[data-query]");
+  if (!button) return;
+  query.value = button.dataset.query;
+  country.value = "";
+  deadline.value = "";
+  renderResults();
+});
+
+renderResults();
+document.querySelector("#interactive").hidden = false;
+</script>
+</body>
+</html>
